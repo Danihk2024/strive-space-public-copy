@@ -16,10 +16,8 @@ import { Cardio } from 'ldrs/react'
 import LandingPage from './pages/LandingPage';
 import 'ldrs/react/Cardio.css';
 import { HelmetProvider } from 'react-helmet-async';
-//import Navbar  from './components/layout/Navbar';
 import { useLocation } from 'react-router-dom';
 import ErrorBoundary from './components/ErrorBoundary';
-//import { Network } from 'lucide-react';
 const SocialPage = lazy(() => import('./pages/SocialPage'));
 const CompleteProfilePage = lazy(() => import('./pages/CompleteProfilePage'));
 const AnalyticsPage = lazy(() => import('./pages/AnalyticsPage'));
@@ -44,18 +42,14 @@ const AdminPage = lazy(() => import('./pages/AdminPage'));
 const NotificationsPage = lazy(() => import('./pages/NotificationsPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const EventsPage = lazy(() => import('./pages/EventsPage'));
-const FullCalendarExample = lazy(() => import('./pages/CalendarPage'));
 const AccountDeletionPage = lazy(() => import('./pages/AccountDeletionPage'));
 const MockPage = lazy(() => import('./pages/MockPage'));
-//placeholders
-//const UnavailablePage = lazy(() => import('./pages/PlaceHolders/UnavailablePage'));
-//import LandingPage from './pages/LandingPage';
+
 //user tracking
 import usePageTracking from './hooks/usePageTracking';
 import { initLogRocket } from './lib/user-tracking/logRocket';
 import CookieBanner from './components/App/Cookies';
-//test page
-import ApiTestPage from './pages/test/ApiTestPage';
+
 function PageTracker() {
   usePageTracking();
   return null;
@@ -70,21 +64,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   
   
-  /*Password lock
-  const [error, setError] = useState('');
-  const [unlocked, setUnlocked] = useState(false);
-  const [password, setPassword] = useState('');
-  const correctPassword = 'mabaarf';
-
-  const handleUnlock = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (password === correctPassword) {
-      setUnlocked(true);
-    } else {
-      setError('Wrong password');
-    }
-  };
-*/
+ 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
@@ -183,55 +163,11 @@ function App() {
     );
   }
 
-  /*if (!unlocked) {
-   
-    return (
-      <>
-<Layout>
 
-      <div className="min-h-screen flex items-center justify-center bg-black/40">
-      <div className='p-6'>
-        <form
-          onSubmit={handleUnlock}
-          className="bg-white/80 p-6 rounded shadow-md text-center"
-        >
-          <h2 className="text-xl font-bold mb-4">Strive Space</h2>
-          <div className="mb-2">Site under construction.
-            <p className="text-sm text-gray-600">
-  For inquiries, contact us at <a href="mailto:strivespaceapp@gmail.com" className="underline text-blue-500">strivespaceapp@gmail.com</a>
-</p>
-{<p className="text-sm text-gray-600">
-  Follow us on Instagram: <a href="https://www.instagram.com/strive.space/" target="_blank" className="underline text-purple-500">@strive.space</a>
-</p>}
-             Enter password:</div>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className={error ? "border border-red-500 p-2 w-full mb-2 rounded-lg" : "border border-blue-600 p-2 w-full mb-2 rounded-lg"}
-            
-          />
-          <button
-            type="submit"
-            className="bg-blue-600 text-white px-4 py-2 rounded"
-            >
-            Enter
-          </button>
-          {error && <p className="text-red-500 mt-2">{error}</p>}
-        </form>
-        </div>
-      </div>
-            </Layout>
-            </>
-    );
-  }
-  
-*/
 // Layout for guests
  function GuestLayout({ children }: { children: React.ReactNode }) 
  { 
   const location = useLocation(); 
-  //const isHome = location.pathname === "/";
   const isGuest = ["/", "/landing", "/about-us", "/privacy", "/terms", "/subscription-plans", "/releases", "/news/:page", "/news/1", "/news/article/:id"].includes(location.pathname)|| location.pathname.startsWith("/news/article/") || location.pathname.startsWith("/news/"); 
   return ( 
   <> {isGuest &&<ModernNavbar />} {children} 
